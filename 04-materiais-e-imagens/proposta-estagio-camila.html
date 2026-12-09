@@ -1,0 +1,241 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Proposta de estágio · Camila Alvarenga — MBC</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:wght@400;500;700&family=Hanken+Grotesk:wght@400;500&family=IBM+Plex+Mono:wght@400;500&display=swap" rel="stylesheet">
+<style>
+  /* ===== ÚNICO PONTO PARA TROCAR A COR DE DESTAQUE =====
+     Padrão: teal (universo Jorge/calculistas).
+     Outros projetos: Glay #7A2E2E / #5E2323 / #F3E3E0 · Charles #9A7B3F / #6E5626 / #F2EADA
+     Ismael #3A5A2E / #294020 / #E6EEDF. Ajuste os 3 tons juntos. */
+  :root{
+    --accent:#0F5F57; --accent-deep:#0B443E; --accent-tint:#E2EFEC;
+    --paper:#F3EFE7; --ink:#17140F; --brass:#9A7B3F; --muted:#6E685C; --line:#E0D9CC; --card:#FBFAF6;
+  }
+  *{margin:0;padding:0;box-sizing:border-box}
+  html,body{height:100%}
+  body{background:var(--paper); color:var(--ink); font-family:'Hanken Grotesk',system-ui,sans-serif; line-height:1.6; overflow:hidden}
+  .eyebrow{font-family:'IBM Plex Mono',monospace; font-size:.72rem; letter-spacing:.18em; text-transform:uppercase; color:var(--accent); font-weight:500}
+  .deck{position:relative; height:100vh; width:100vw}
+  .slide{position:absolute; inset:0; display:flex; flex-direction:column; justify-content:center; padding:clamp(1.6rem,6vw,6rem); opacity:0; visibility:hidden; transform:translateY(14px); transition:opacity .5s ease, transform .5s ease}
+  .slide.active{opacity:1; visibility:visible; transform:none}
+  .wm{position:absolute; right:clamp(1rem,4vw,4rem); top:50%; transform:translateY(-50%); font-family:'Bricolage Grotesque',sans-serif; font-weight:700; font-size:clamp(11rem,34vw,32rem); color:var(--accent); opacity:.05; line-height:1; pointer-events:none; z-index:0; user-select:none}
+  .content{position:relative; z-index:1; max-width:min(940px,100%)}
+  h1{font-family:'Bricolage Grotesque',sans-serif; font-weight:700; font-size:clamp(2.4rem,7vw,5.2rem); line-height:1.02; letter-spacing:-.01em; margin:.5rem 0}
+  h2{font-family:'Bricolage Grotesque',sans-serif; font-weight:700; font-size:clamp(1.7rem,4.4vw,3rem); line-height:1.08; margin:.4rem 0 1.1rem}
+  .lead{font-size:clamp(1.05rem,2vw,1.4rem); color:var(--muted); max-width:44ch}
+  p{font-size:clamp(1rem,1.5vw,1.18rem)}
+  .accent{color:var(--accent); font-weight:500}
+  .cardrow{display:grid; gap:14px; margin-top:1.6rem}
+  .cols-2{grid-template-columns:repeat(auto-fit,minmax(240px,1fr))}
+  .cols-3{grid-template-columns:repeat(auto-fit,minmax(190px,1fr))}
+  .card{background:var(--card); border:1px solid var(--line); border-radius:14px; padding:1.1rem 1.25rem}
+  .card h3{font-family:'Hanken Grotesk',sans-serif; font-weight:500; font-size:1.05rem; margin-bottom:.3rem}
+  .card p{font-size:.95rem; color:var(--muted); line-height:1.55}
+  .steps{display:flex; flex-direction:column; gap:.85rem; margin-top:1.4rem}
+  .step{display:flex; gap:1rem; align-items:flex-start}
+  .step .n{font-family:'IBM Plex Mono',monospace; font-weight:500; color:var(--accent); font-size:1.1rem; min-width:2.4ch}
+  .step .b{font-size:clamp(1rem,1.6vw,1.2rem)}
+  .step .b small{display:block; color:var(--muted); font-size:.92rem; font-weight:400; margin-top:.1rem}
+  .chips{display:flex; flex-wrap:wrap; gap:8px; margin-top:1rem}
+  .chip{font-family:'IBM Plex Mono',monospace; font-size:.8rem; background:var(--accent-tint); color:var(--accent-deep); padding:6px 11px; border-radius:8px}
+  .chip.no{background:#F3E3DE; color:#8a3b28}
+  .split{display:grid; grid-template-columns:repeat(auto-fit,minmax(260px,1fr)); gap:20px; margin-top:1.4rem}
+  .panel{background:var(--ink); color:#EAE4D6; border-radius:16px; padding:1.3rem 1.4rem; font-family:'IBM Plex Mono',monospace; font-size:.85rem; line-height:1.9}
+  .panel .t{color:var(--brass); letter-spacing:.12em; font-size:.72rem; display:block; margin-bottom:.6rem}
+  .panel .pend{color:#E6A94B}
+  .panel .ln{color:#8FC7BE}
+  ul.clean{list-style:none; margin-top:1rem; display:flex; flex-direction:column; gap:.7rem}
+  ul.clean li{padding-left:1.4rem; position:relative; font-size:clamp(1rem,1.5vw,1.15rem)}
+  ul.clean li::before{content:"—"; position:absolute; left:0; color:var(--accent); font-weight:500}
+  .tag{display:inline-block; font-family:'IBM Plex Mono',monospace; font-size:.72rem; letter-spacing:.14em; text-transform:uppercase; color:var(--muted); border:1px solid var(--line); border-radius:20px; padding:4px 12px; margin-bottom:1rem}
+  .topbar{position:fixed; top:0; left:0; right:0; display:flex; justify-content:space-between; align-items:center; padding:1.1rem clamp(1.6rem,6vw,3rem); z-index:10; font-family:'IBM Plex Mono',monospace; font-size:.72rem; letter-spacing:.14em; text-transform:uppercase; color:var(--muted)}
+  .brand strong{color:var(--ink); font-weight:500}
+  .nav{position:fixed; bottom:1.4rem; right:clamp(1.6rem,6vw,3rem); display:flex; gap:8px; z-index:10}
+  .nav button{width:42px; height:42px; border-radius:50%; border:1px solid var(--line); background:var(--card); color:var(--ink); font-size:1.1rem; cursor:pointer; transition:background .2s, transform .1s; display:flex; align-items:center; justify-content:center}
+  .nav button:hover{background:var(--accent-tint)}
+  .nav button:active{transform:scale(.94)}
+  .nav button:focus-visible{outline:2px solid var(--accent); outline-offset:2px}
+  .progress{position:fixed; bottom:0; left:0; height:4px; background:var(--accent); width:0; transition:width .4s ease; z-index:10}
+  .hint{position:fixed; bottom:1.6rem; left:clamp(1.6rem,6vw,3rem); font-family:'IBM Plex Mono',monospace; font-size:.72rem; color:var(--muted); z-index:10}
+  @media (max-width:640px){ .wm{opacity:.04} .hint{display:none} }
+  @media (prefers-reduced-motion:reduce){ .slide{transition:opacity .01s} .progress{transition:none} }
+</style>
+</head>
+<body>
+<div class="topbar">
+  <div class="brand">MBC · <strong>PROPOSTA DE ESTÁGIO</strong></div>
+  <div id="counter">01 / 01</div>
+</div>
+
+<div class="deck" id="deck">
+
+  <section class="slide active">
+    <div class="wm">01</div>
+    <div class="content">
+      <div class="eyebrow">Proposta de estágio · Produto &amp; CS Ops</div>
+      <h1>Formação de novos<br>líderes com propósito</h1>
+      <p class="lead">Proposta para Camila Alvarenga Enseñat, Mavin Business Club.</p>
+    </div>
+  </section>
+
+  <section class="slide">
+    <div class="wm">02</div>
+    <div class="content">
+      <div class="eyebrow">Comportamento esperado</div>
+      <h2>Alta performance com leveza</h2>
+      <p class="lead">Mais do que habilidade técnica, valorizamos atitudes. Nossos pilares de cultura são o C.R.E.R.</p>
+      <div class="cardrow cols-2">
+        <div class="card"><h3><span class="accent">C</span> · Compromisso</h3><p>Você faz acontecer e honra seus acordos, com o time, com os líderes e com você mesma.</p></div>
+        <div class="card"><h3><span class="accent">R</span> · Resultado</h3><p>Vai além da tarefa. Se preocupa com o impacto final do que está entregando.</p></div>
+        <div class="card"><h3><span class="accent">E</span> · Excelência</h3><p>Não buscamos o perfeito, mas o capricho, a consistência e o desejo de sempre melhorar.</p></div>
+        <div class="card"><h3><span class="accent">R</span> · Resiliência</h3><p>Enfrenta desafios com maturidade, aprende com os erros e segue com foco e leveza.</p></div>
+      </div>
+    </div>
+  </section>
+
+  <section class="slide">
+    <div class="wm">03</div>
+    <div class="content">
+      <div class="eyebrow">Comportamento esperado</div>
+      <h2>Outros comportamentos essenciais</h2>
+      <ul class="clean">
+        <li>Aprende rápido, <span class="accent">sem depender de microgestão</span>.</li>
+        <li>Comunica-se com clareza e faz perguntas quando necessário.</li>
+        <li>Lida bem com feedbacks e busca crescimento constante.</li>
+        <li>Valoriza colaboração e soma ao ambiente.</li>
+      </ul>
+    </div>
+  </section>
+
+  <section class="slide">
+    <div class="wm">04</div>
+    <div class="content">
+      <div class="eyebrow">Atividades-chave da posição</div>
+      <h2>O que você vai fazer</h2>
+      <p class="lead">Foco em operações, integrações e tecnologia da área de Produto e Customer Success, para dar escala aos projetos.</p>
+      <div class="cardrow cols-3" style="grid-template-columns:repeat(3,1fr)">
+        <div class="card"><h3>Fluidez operacional</h3><p>Garantir a operação de Produto &amp; CS, documentando processos à medida que aprende.</p></div>
+        <div class="card"><h3>Onboarding de projetos</h3><p>Configurar plataforma, integrações, Chatwoot, mensagens de compra e área de membros.</p></div>
+        <div class="card"><h3>Integrações</h3><p>Configurar e testar a conexão entre plataforma de pagamento, plataforma de curso e WhatsApp.</p></div>
+        <div class="card"><h3>Automação e IA</h3><p>Criar e manter automações avançadas no n8n e configurar agentes de Inteligência Artificial.</p></div>
+        <div class="card"><h3>Lançamentos</h3><p>Apoiar a organização e execução (comunicação, grupos) e resolver problemas operacionais escalados do suporte.</p></div>
+        <div class="card"><h3>Produtos e processos</h3><p>Criar, configurar e otimizar produtos e processos operacionais internos em todos os projetos.</p></div>
+      </div>
+    </div>
+  </section>
+
+  <section class="slide">
+    <div class="wm">05</div>
+    <div class="content">
+      <div class="eyebrow">Expectativas de crescimento</div>
+      <h2>Uma trilha real de desenvolvimento</h2>
+      <p class="lead">Um caminho estruturado, com objetivos claros e mensuráveis.</p>
+      <div class="split">
+        <div>
+          <p>Esperamos que você:</p>
+          <ul class="clean">
+            <li>Tenha <span class="accent">protagonismo</span> desde os primeiros meses.</li>
+            <li>Se envolva em projetos de impacto crescente.</li>
+            <li>Esteja aberta a assumir mais responsabilidades conforme evolui.</li>
+          </ul>
+        </div>
+        <div class="panel">
+          <span class="t">AVALIAÇÃO APÓS 6 MESES</span>
+          <span class="ln">›</span> capacidade de entrega com autonomia<br>
+          <span class="ln">›</span> evolução técnica e comportamental<br>
+          <span class="ln">›</span> adesão à cultura da MBC<br><br>
+          <span class="pend">[EFETIVAÇÃO]</span> perspectiva concreta, com excelente desempenho, em posição estratégica no time
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="slide">
+    <div class="wm">06</div>
+    <div class="content">
+      <div class="eyebrow">Compromisso mútuo</div>
+      <h2>O que combinamos entre nós</h2>
+      <div class="cardrow cols-2">
+        <div class="card"><h3>Nosso compromisso com você</h3>
+          <ul class="clean">
+            <li>Ambiente seguro para aprender com agilidade.</li>
+            <li>Liderança próxima e mentoria contínua.</li>
+            <li>Oportunidade real de crescimento.</li>
+            <li>Clareza sobre o que esperamos de você.</li>
+          </ul></div>
+        <div class="card"><h3>Seu compromisso com a MBC</h3>
+          <ul class="clean">
+            <li>Buscar excelência em tudo que faz.</li>
+            <li>Agir com responsabilidade, sem terceirizar problemas.</li>
+            <li>Compartilhar aprendizados com o time.</li>
+            <li>Crescer com consistência e mentalidade de longo prazo.</li>
+          </ul></div>
+      </div>
+    </div>
+  </section>
+
+  <section class="slide">
+    <div class="wm">07</div>
+    <div class="content">
+      <div class="eyebrow">Remuneração e informações práticas</div>
+      <h2>Os números do programa</h2>
+      <div class="cardrow cols-3">
+        <div class="card"><h3>Bolsa auxílio</h3><p><span class="accent">R$ [confirmar valor] / mês</span><br>Pago mensalmente, conforme a legislação de estágio vigente.</p></div>
+        <div class="card"><h3>Carga horária</h3><p><span class="accent">30 horas semanais</span><br>100% remoto, em horário comercial flexível e alinhado aos seus estudos.</p></div>
+        <div class="card"><h3>Duração</h3><p><span class="accent">6 meses a 2 anos</span><br>Conforme desempenho e vínculo acadêmico, com perspectiva real de efetivação.</p></div>
+      </div>
+      <p style="margin-top:1.4rem; color:var(--muted); font-size:.9rem">As informações específicas serão confirmadas na etapa final do processo seletivo, de acordo com a legislação de estágio vigente e as políticas internas da MBC.</p>
+    </div>
+  </section>
+
+  <section class="slide">
+    <div class="wm">08</div>
+    <div class="content">
+      <div class="tag">Formalização do aceite</div>
+      <h2>Topa seguir com a gente?</h2>
+      <ul class="clean">
+        <li>Envie um e-mail formalizando o aceite da proposta e registrando <span class="accent">sua disponibilidade de início</span>.</li>
+        <li>Destino: <span class="accent">administrador@admmbc.com.br</span>.</li>
+        <li>Prazo: até <span class="accent">[preencher data]</span>, para iniciarmos os trâmites com a sua instituição de ensino.</li>
+      </ul>
+      <p style="margin-top:1.8rem; color:var(--muted)">Dúvidas, fala com a Patrícia.</p>
+    </div>
+  </section>
+
+</div>
+
+<div class="hint">← → para navegar</div>
+<div class="nav">
+  <button id="prev" aria-label="Slide anterior">‹</button>
+  <button id="next" aria-label="Próximo slide">›</button>
+</div>
+<div class="progress" id="progress"></div>
+
+<script>
+  const slides=[...document.querySelectorAll('.slide')];
+  const counter=document.getElementById('counter');
+  const progress=document.getElementById('progress');
+  let i=0;
+  function show(n){
+    i=Math.max(0,Math.min(slides.length-1,n));
+    slides.forEach((s,x)=>s.classList.toggle('active',x===i));
+    counter.textContent=String(i+1).padStart(2,'0')+' / '+String(slides.length).padStart(2,'0');
+    progress.style.width=((i+1)/slides.length*100)+'%';
+  }
+  document.getElementById('next').onclick=()=>show(i+1);
+  document.getElementById('prev').onclick=()=>show(i-1);
+  document.addEventListener('keydown',e=>{
+    if(e.key==='ArrowRight'||e.key===' '||e.key==='PageDown'){e.preventDefault();show(i+1)}
+    if(e.key==='ArrowLeft'||e.key==='PageUp'){e.preventDefault();show(i-1)}
+    if(e.key==='Home')show(0);
+    if(e.key==='End')show(slides.length-1);
+  });
+  show(0);
+</script>
+</body>
+</html>
