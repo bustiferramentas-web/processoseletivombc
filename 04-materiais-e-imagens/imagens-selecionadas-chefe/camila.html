@@ -1,0 +1,46 @@
+<html><head><meta charset=utf-8><style>
+@import url('https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:wght@400;500;700&family=Hanken+Grotesk:wght@400;500&family=IBM+Plex+Mono:wght@400;500&display=swap');
+:root{--accent:#0F5F57;--accent-deep:#0B443E;--accent-tint:#E2EFEC;--paper:#F3EFE7;--ink:#17140F;--brass:#9A7B3F;--muted:#6E685C;--line:#E0D9CC;--card:#FBFAF6}
+*{margin:0;padding:0;box-sizing:border-box}
+body{width:1600px;height:900px;background:var(--paper);color:var(--ink);font-family:'Hanken Grotesk',sans-serif;position:relative;overflow:hidden}
+.top{position:absolute;top:34px;left:80px;right:80px;display:flex;justify-content:space-between;font-family:'IBM Plex Mono';font-size:15px;letter-spacing:.14em;text-transform:uppercase;color:var(--muted)}
+.top strong{color:var(--ink);font-weight:500}
+.wm{position:absolute;right:50px;top:50%;transform:translateY(-50%);font-family:'Bricolage Grotesque';font-weight:700;font-size:620px;color:var(--accent);opacity:.05;line-height:1}
+.c{position:absolute;left:80px;right:470px;top:100px;z-index:1}
+.eyebrow{font-family:'IBM Plex Mono';font-size:16px;letter-spacing:.18em;text-transform:uppercase;color:var(--accent);font-weight:500}
+h1{font-family:'Bricolage Grotesque';font-weight:700;font-size:64px;line-height:1.02;margin:10px 0 12px;letter-spacing:-.01em}
+.lead{font-size:22px;color:var(--muted);max-width:900px;line-height:1.45}
+.row{display:flex;gap:16px;margin-top:30px}
+.stat{flex:1;background:var(--card);border:1px solid var(--line);border-radius:14px;padding:18px 22px}
+.stat small{font-family:'IBM Plex Mono';font-size:13px;letter-spacing:.14em;text-transform:uppercase;color:var(--muted);display:block;margin-bottom:6px}
+.stat b{font-family:'Bricolage Grotesque';font-size:24px;font-weight:700}
+.stat.hl{background:var(--accent);border-color:var(--accent)}.stat.hl small{color:#BFE0DA}.stat.hl b{color:#fff}
+.cols{display:grid;grid-template-columns:1fr 1fr;gap:16px;margin-top:16px}
+.card{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:22px 26px}
+.card h3{font-family:'IBM Plex Mono';font-weight:500;font-size:14px;letter-spacing:.16em;text-transform:uppercase;color:var(--accent);margin-bottom:12px}
+.card.w h3{color:var(--brass)}
+ul{list-style:none;display:flex;flex-direction:column;gap:9px}
+li{padding-left:24px;position:relative;font-size:18px;line-height:1.4}
+li::before{content:"—";position:absolute;left:0;color:var(--accent)}
+.card.w li::before{color:var(--brass)}
+.photo img{width:100%;height:100%;object-fit:cover;object-position:var(--op,50% 25%);border-radius:16px}
+.photo.has{border:none;padding:0;overflow:hidden}
+.photo{position:absolute;right:80px;top:110px;width:340px;height:440px;border:2px dashed var(--brass);border-radius:18px;background:var(--card);z-index:1;display:flex;align-items:center;justify-content:center;font-family:'IBM Plex Mono';font-size:14px;letter-spacing:.16em;text-transform:uppercase;color:var(--brass)}
+.bar{position:absolute;bottom:0;left:0;height:4px;width:100%;background:var(--accent)}
+.foot{position:absolute;left:80px;bottom:26px;font-family:'IBM Plex Mono';font-size:13px;color:var(--muted);letter-spacing:.08em}
+
+.c{right:480px;top:96px}
+h1{font-size:58px;margin:8px 0 10px}
+.lead{font-size:20px;max-width:none}
+.row{margin-top:20px;gap:12px}
+.stat{padding:14px 16px}.stat small{font-size:12px}.stat b{font-size:20px;line-height:1.15}
+.photo{width:300px;height:345px;top:100px}
+.g3{position:absolute;left:80px;right:80px;top:470px;display:grid;grid-template-columns:1fr 1fr 1fr;gap:14px;z-index:1}
+.card{padding:22px 26px}.top{top:26px;align-items:center}.top img{height:40px;margin-right:12px;vertical-align:middle}.top .b{display:flex;align-items:center}.card h3{font-size:13px;margin-bottom:10px}
+li{font-size:18.5px;line-height:1.4;padding-left:20px}ul{gap:7px}
+.wm{font-size:520px}
+</style></head><body>
+<div class=top><div class=b><img src='logo.png'>MBC · <strong>Produto &amp; CS</strong></div><div>Seleção de estágio · Dez/2026</div></div><div class=wm>C</div>
+<div class='photo has'><img src='foto-camila.webp' style='--op:50% 25%'></div>
+<div class=c><div class=eyebrow>Candidata selecionada · Entrevista 09/12</div><h1>Camila Alvarenga Enseñat</h1><p class=lead>Quer unir experiência do usuário e automação de processos. Alinhada com a carga de 6h por dia, 100% remoto.</p><div class=row><div class='stat'><small>Formação</small><b>6º período, Sistemas de Informação</b></div><div class='stat'><small>Cidade</small><b>Volta Redonda, RJ</b></div><div class='stat'><small>Início</small><b>Imediato</b></div><div class='stat hl'><small>Pretensão</small><b>R$ 1.500 a 1.800</b></div></div></div>
+<div class=g3><div class='card'><h3>Destaques</h3><ul><li>Aprende do zero rápido: pegou UX e Figma em pouco tempo e foi além</li><li>Iniciativa: melhorou a tela inicial do app Torv após teste de usabilidade</li><li>Prefere tentar sozinha e pede apoio mostrando o que já testou</li><li>Enviou o vídeo antes da entrevista</li></ul></div><div class='card'><h3>Formação e projetos</h3><ul><li>Front-end (HTML, CSS, JavaScript) desde o 1º período</li><li>UX/UI: pesquisa com usuários, mapa de empatia e Figma; cursos extras em conclusão</li><li>Torv (app fitness), Greenways (site), CodeGuide (n8n), dashboard Power BI, Fresco (em andamento)</li></ul></div><div class='card w'><h3>Alinhamento e atenção</h3><ul><li>Alinhada com 6h por dia, remoto, e disponível agora</li><li>Busca vaga 100% remota por morar no interior; rotina livre de manhã e tarde</li><li>Atenção: primeira experiência profissional e n8n ainda básico</li><li>Pretensão flexível, aberta a benefícios (a vaga só tem a bolsa)</li></ul></div></div><div class=bar></div></body></html>
