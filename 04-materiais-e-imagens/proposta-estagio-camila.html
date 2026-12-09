@@ -9,7 +9,7 @@
 <link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:wght@400;500;700;800&family=Hanken+Grotesk:wght@400;500;600&family=IBM+Plex+Mono:wght@400;500&display=swap" rel="stylesheet">
 <style>
   :root{
-    --accent:#0F5F57; --accent-deep:#0B443E; --accent-tint:#E2EFEC; --accent-light:#8FC7BE;
+    --accent:#17140F; --accent-deep:#17140F; --accent-tint:#EFE6D2; --accent-light:#D9B873; --brass-dark:#7E6330;
     --paper:#F3EFE7; --ink:#17140F; --brass:#9A7B3F; --brass-light:#D9B873; --muted:#6E685C; --line:#E0D9CC; --card:#FBFAF6;
     --h:clamp(2rem,min(5.4vw,8.6vh),4.6rem);
   }
@@ -22,14 +22,15 @@
   .slide::before{content:""; position:absolute; inset:0; background-image:radial-gradient(rgba(23,20,15,.09) 1px,transparent 1.2px); background-size:26px 26px; pointer-events:none; -webkit-mask-image:linear-gradient(115deg,transparent 35%,#000 100%); mask-image:linear-gradient(115deg,transparent 35%,#000 100%)}
   .slide.teal{background:var(--accent-deep); color:#F3EFE7}
   .slide.ink{background:var(--ink); color:#EFE9DB}
+  .slide.ink::after{content:""; position:absolute; inset:0; background:radial-gradient(60% 70% at 88% 8%,rgba(217,184,115,.16),transparent 70%); pointer-events:none}
   .slide.teal::before,.slide.ink::before{background-image:radial-gradient(rgba(243,239,231,.14) 1px,transparent 1.2px)}
   .wm{position:absolute; right:clamp(1rem,3vw,3rem); bottom:-.12em; font-family:'Bricolage Grotesque',sans-serif; font-weight:800; font-size:clamp(11rem,38vw,34rem); color:var(--accent); opacity:.06; line-height:1; pointer-events:none; z-index:0; user-select:none}
   .teal .wm,.ink .wm{color:#fff; opacity:.05}
   .content{position:relative; z-index:1; width:100%; max-width:1180px}
-  .eyebrow{font-family:'IBM Plex Mono',monospace; font-size:.74rem; letter-spacing:.18em; text-transform:uppercase; color:var(--accent); font-weight:500}
+  .eyebrow{font-family:'IBM Plex Mono',monospace; font-size:.74rem; letter-spacing:.18em; text-transform:uppercase; color:var(--brass-dark); font-weight:500}
   .teal .eyebrow{color:var(--accent-light)} .ink .eyebrow{color:var(--brass-light)}
   .badge{display:inline-flex; align-items:center; gap:.55rem; font-family:'IBM Plex Mono',monospace; font-size:.72rem; letter-spacing:.14em; text-transform:uppercase; padding:.45rem .9rem; border-radius:999px; border:1px solid var(--line); background:var(--card); color:var(--ink)}
-  .badge::before{content:""; width:7px; height:7px; border-radius:50%; background:var(--accent)}
+  .badge::before{content:""; width:7px; height:7px; border-radius:50%; background:var(--brass)}
   .teal .badge,.ink .badge{background:rgba(255,255,255,.07); border-color:rgba(255,255,255,.2); color:#F3EFE7}
   .teal .badge::before{background:var(--brass-light)} .ink .badge::before{background:var(--brass-light)}
   .badge.solid{background:var(--accent); color:#fff; border-color:var(--accent)} .badge.solid::before{background:#fff}
@@ -38,7 +39,7 @@
   h2{font-family:'Bricolage Grotesque',sans-serif; font-weight:800; font-size:var(--h); line-height:1.02; letter-spacing:-.015em; margin:.55rem 0 .8rem}
   .lead{font-size:clamp(1.02rem,min(1.9vw,3vh),1.35rem); color:var(--muted); max-width:52ch}
   .teal .lead,.ink .lead{color:rgba(243,239,231,.72)}
-  .hl{color:var(--accent)} .teal .hl{color:var(--brass-light)} .ink .hl{color:var(--brass-light)}
+  .hl{color:var(--brass-dark)} .teal .hl{color:var(--brass-light)} .ink .hl{color:var(--brass-light)}
   em.u{font-style:normal; background:linear-gradient(transparent 62%,rgba(154,123,63,.35) 62%)}
   .teal em.u,.ink em.u{background:linear-gradient(transparent 62%,rgba(217,184,115,.35) 62%)}
 
@@ -75,7 +76,7 @@
   .tile.focus p{color:rgba(255,255,255,.78); font-size:clamp(.82rem,1.15vw,.98rem)}
   .tile.wide{grid-column:span 2}
   .tile.mark{background:var(--accent-tint); border-color:transparent; justify-content:center}
-  .tile.mark .n{color:var(--accent)} .tile.mark p{color:var(--accent-deep)}
+  .tile.mark .n{color:var(--brass-dark)} .tile.mark p{color:var(--accent-deep)}
   .tile.mark img{height:clamp(36px,7vh,60px); opacity:.85}
 
   /* crescimento */
@@ -113,8 +114,8 @@
   /* aceite */
   .accept{display:grid; grid-template-columns:1.1fr .9fr; gap:clamp(1.5rem,4vw,4rem); align-items:center}
   .accept h1 .hl{display:block}
-  .mail{display:flex; align-items:center; gap:.8rem; margin-top:1.2rem; background:rgba(255,255,255,.08); border:1px solid rgba(255,255,255,.22); border-radius:16px; padding:1rem 1.2rem; font-family:'IBM Plex Mono',monospace; font-size:clamp(.82rem,1.3vw,1.05rem); word-break:break-all}
-  .mail span{color:var(--brass-light); font-size:.7rem; letter-spacing:.14em; text-transform:uppercase; flex:none}
+  .mail{display:flex; align-items:center; gap:.8rem; margin-top:1.2rem; background:var(--card); border:1px solid var(--line); border-radius:16px; padding:1rem 1.2rem; font-family:'IBM Plex Mono',monospace; font-size:clamp(.82rem,1.3vw,1.05rem); word-break:break-all}
+  .mail span{color:var(--brass-dark); font-size:.7rem; letter-spacing:.14em; text-transform:uppercase; flex:none}
   .deadline{background:var(--brass-light); color:var(--ink); border-radius:24px; padding:clamp(1.2rem,3vh,2rem); transform:rotate(1.5deg); box-shadow:0 30px 60px -24px rgba(0,0,0,.55)}
   .deadline .k{font-family:'IBM Plex Mono',monospace; font-size:.72rem; letter-spacing:.16em; text-transform:uppercase}
   .deadline .d{font-family:'Bricolage Grotesque',sans-serif; font-weight:800; font-size:clamp(3.4rem,min(9vw,15vh),7.5rem); line-height:.9; letter-spacing:-.04em; margin:.4rem 0}
@@ -155,7 +156,7 @@
 <div class="deck" id="deck">
 
   <!-- 01 CAPA -->
-  <section class="slide teal active" data-theme="dark">
+  <section class="slide ink active" data-theme="dark">
     <div class="wm">M</div>
     <div class="content cover">
       <div>
@@ -285,7 +286,7 @@
   </section>
 
   <!-- 07 ACEITE -->
-  <section class="slide teal" data-theme="dark">
+  <section class="slide" data-theme="light">
     <div class="wm">07</div>
     <div class="content accept">
       <div>
